@@ -1,0 +1,16 @@
+[options]
+mode bmc
+depth 1
+
+[engines]
+smtbmc bitwuzla
+
+[files]
+core/rtl/nb64_pkg.sv
+core/rtl/nb64_exu_bu.sv
+core/sva/nb64_exu_bu_sva.sv
+
+[script]
+plugin -i slang
+read_slang nb64_pkg.sv nb64_exu_bu.sv nb64_exu_bu_sva.sv
+prep -top nb64_exu_bu
