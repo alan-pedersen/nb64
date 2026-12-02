@@ -53,4 +53,14 @@ package nb64_pkg;
         ALU_OR   = 4'b0110,
         ALU_XOR  = 4'b0100
     } alu_op_e;
+
+    // Encoding: {funct3}
+    typedef enum logic [2:0] {
+        BR_EQ  = 3'b000,
+        BR_NE  = 3'b001,
+        BR_LT  = 3'b100,
+        BR_GE  = 3'b101,
+        BR_LTU = 3'b110,
+        BR_GEU = 3'b111
+    } br_op_e;
 endpackage
