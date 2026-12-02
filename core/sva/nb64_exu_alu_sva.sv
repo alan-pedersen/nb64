@@ -59,22 +59,6 @@ module nb64_exu_alu_sva import nb64_pkg::*; (
                 }
             );
         end
-        else begin
-            asm_valid_op: assume final (
-                op_i inside {
-                    ALU_ADD,
-                    ALU_SUB,
-                    ALU_SLL,
-                    ALU_SRL,
-                    ALU_SRA,
-                    ALU_SLT,
-                    ALU_SLTU,
-                    ALU_AND,
-                    ALU_OR,
-                    ALU_XOR
-                }
-            );
-        end
     end
 
     // ================================================================
