@@ -6,7 +6,7 @@ module nb64_exu_bu import nb64_pkg::*; (
     input  logic [XLEN-1:0] cmp_b_i,
     input  logic [XLEN-1:0] base_i,
     input  logic [XLEN-1:0] offset_i,
-    output logic [XLEN-1:0] target_addr_o,
+    output logic [XLEN-1:0] target_o,
     output logic            taken_o
 );
     logic is_eq;
@@ -30,6 +30,6 @@ module nb64_exu_bu import nb64_pkg::*; (
         endcase
     end
 
-    assign taken_o       = is_jump_i || (is_branch_i && branch_cond);
-    assign target_addr_o = (base_i + offset_i) & ~XLEN'(1);
+    assign taken_o  = is_jump_i || (is_branch_i && branch_cond);
+    assign target_o = (base_i + offset_i) & ~XLEN'(1);
 endmodule
