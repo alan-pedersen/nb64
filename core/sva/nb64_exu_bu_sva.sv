@@ -6,7 +6,7 @@ module nb64_exu_bu_sva import nb64_pkg::*; (
     input logic [XLEN-1:0] cmp_b_i,
     input logic [XLEN-1:0] base_i,
     input logic [XLEN-1:0] offset_i,
-    input logic [XLEN-1:0] target_addr_o,
+    input logic [XLEN-1:0] target_o,
     input logic            taken_o
 );
     // ================================================================
@@ -74,6 +74,6 @@ module nb64_exu_bu_sva import nb64_pkg::*; (
     end
 
     always_comb begin
-        a_target_addr: assert final (target_addr_o == ref_target);
+        a_target_addr: assert final (target_o == ref_target);
     end
 endmodule
