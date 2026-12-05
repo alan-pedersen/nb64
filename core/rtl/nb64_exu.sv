@@ -45,7 +45,7 @@ module nb64_exu import nb64_pkg::*; (
     logic [XLEN-1:0] alu_src_b;
     logic [XLEN-1:0] alu_result;
 
-    assign alu_src_a = ctrl_i.op1_is_pc  ? pc_i  : fwd_rs1;
+    assign alu_src_a = fwd_rs1;
     assign alu_src_b = ctrl_i.op2_is_imm ? imm_i : fwd_rs2;
 
     nb64_exu_alu u_alu (
@@ -56,14 +56,17 @@ module nb64_exu import nb64_pkg::*; (
         .result_o  (alu_result)
     );
 
-    assign result_o = alu_result;
-
     // ================================================================
     // Branch Unit
     // ================================================================
 
+    logic [XLEN-1:0] bu_base;
     logic [XLEN-1:0] bu_target;
     logic            bu_taken;
+    logic [XLEN-1:0] pc_plus_4;
+
+    assign bu_base   = ctrl_i.is_jalr ? fwd_rs1 : pc_i;
+    assign pc_plus_4 = pc_i + XLEN'(4);
 
     nb64_exu_bu u_bu (
         .is_jump_i   (ctrl_i.is_jump),
@@ -71,7 +74,7 @@ module nb64_exu import nb64_pkg::*; (
         .br_op_i     (ctrl_i.br_op),
         .cmp_a_i     (fwd_rs1),
         .cmp_b_i     (fwd_rs2),
-        .base_i      (ctrl_i.is_jalr ? fwd_rs1 : pc_i),
+        .base_i      (bu_base),
         .offset_i    (imm_i),
         .target_o    (bu_target),
         .taken_o     (bu_taken)
@@ -79,4 +82,14 @@ module nb64_exu import nb64_pkg::*; (
 
     assign pc_target_o   = bu_target;
     assign pc_redirect_o = valid_i && bu_taken;
+
+    // ================================================================
+    // Result Select
+    // ================================================================
+
+    always_comb begin
+        if      (ctrl_i.is_auipc) result_o = bu_target;
+        else if (ctrl_i.is_jump)  result_o = pc_plus_4;
+        else                      result_o = alu_result;
+    end
 endmodule

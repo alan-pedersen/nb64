@@ -71,11 +71,16 @@ package nb64_pkg;
     typedef struct packed {
         alu_op_e alu_op;
         logic    is_word;
-        logic    op1_is_pc;
         logic    op2_is_imm;
+        logic    is_auipc;
         logic    is_jump;
         logic    is_jalr;
         logic    is_branch;
         br_op_e  br_op;
     } exu_ctrl_t;
+
+    typedef struct packed {
+        logic       we;
+        logic [4:0] waddr;
+    } gpr_ctrl_t;
 endpackage
