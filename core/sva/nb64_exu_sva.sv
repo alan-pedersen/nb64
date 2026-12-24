@@ -7,8 +7,8 @@ module nb64_exu_sva import nb64_pkg::*; (
     input logic [XLEN-1:0] rs1_data_i,
     input logic [XLEN-1:0] rs2_data_i,
 
-    input logic [1:0]      fwd_rs1_sel_i,
-    input logic [1:0]      fwd_rs2_sel_i,
+    input fwd_sel_e        fwd_rs1_sel_i,
+    input fwd_sel_e        fwd_rs2_sel_i,
     input logic [XLEN-1:0] fwd_ex_mem_data_i,
     input logic [XLEN-1:0] fwd_mem_wb_data_i,
 
@@ -54,15 +54,15 @@ module nb64_exu_sva import nb64_pkg::*; (
 
     always_comb begin
         unique case (fwd_rs1_sel_i)
-            2'b01:   exp_rs1 = fwd_ex_mem_data_i;
-            2'b10:   exp_rs1 = fwd_mem_wb_data_i;
-            default: exp_rs1 = rs1_data_i;
+            FWD_MEM:   exp_rs1 = fwd_ex_mem_data_i;
+            FWD_WB:    exp_rs1 = fwd_mem_wb_data_i;
+            default:   exp_rs1 = rs1_data_i;
         endcase
 
         unique case (fwd_rs2_sel_i)
-            2'b01:   exp_rs2 = fwd_ex_mem_data_i;
-            2'b10:   exp_rs2 = fwd_mem_wb_data_i;
-            default: exp_rs2 = rs2_data_i;
+            FWD_MEM:   exp_rs2 = fwd_ex_mem_data_i;
+            FWD_WB:    exp_rs2 = fwd_mem_wb_data_i;
+            default:   exp_rs2 = rs2_data_i;
         endcase
     end
 

@@ -37,7 +37,7 @@ package nb64_pkg;
     } opcode_e;
 
     // ================================================================
-    // EXU Encodings
+    // Common Encodings
     // ================================================================
 
     // Encoding: {is_alt, funct3}
@@ -63,6 +63,12 @@ package nb64_pkg;
         BR_LTU = 3'b110,
         BR_GEU = 3'b111
     } br_op_e;
+
+    typedef enum logic [1:0] {
+        FWD_NONE = 2'b00,
+        FWD_MEM  = 2'b01,
+        FWD_WB   = 2'b10
+    } fwd_sel_e;
 
     // ================================================================
     // Unit Control

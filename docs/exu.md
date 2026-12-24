@@ -19,8 +19,8 @@
 | `imm_i`             | `input`   | `XLEN`       | Sign-extended immediate                          |
 | `rs1_data_i`        | `input`   | `XLEN`       | Unforwarded `rs1` value from `ID/EX`             |
 | `rs2_data_i`        | `input`   | `XLEN`       | Unforwarded `rs2` value from `ID/EX`             |
-| `fwd_rs1_sel_i`     | `input`   | `2`          | Forwarding select for `rs1`                      |
-| `fwd_rs2_sel_i`     | `input`   | `2`          | Forwarding select for `rs2`                      |
+| `fwd_rs1_sel_i`     | `input`   | `fwd_sel_e`  | Forwarding select for `rs1`                      |
+| `fwd_rs2_sel_i`     | `input`   | `fwd_sel_e`  | Forwarding select for `rs2`                      |
 | `fwd_ex_mem_data_i` | `input`   | `XLEN`       | Forwarded data from `EX/MEM`                     |
 | `fwd_mem_wb_data_i` | `input`   | `XLEN`       | Forwarded data from `MEM/WB`                     |
 | `result_o`          | `output`  | `XLEN`       | EXU result (ALU output, `pc + imm`, or `pc + 4`) |
@@ -28,7 +28,7 @@
 | `pc_redirect_o`     | `output`  | `1`          | PC redirect request, qualified by `valid_i`      |
 
 ## Implementation Details
-- `rs1` and `rs2` are resolved via `fwd_rs*_sel_i`. `2'b01` selects `fwd_ex_mem_data_i`, `2'b10` selects `fwd_mem_wb_data_i`, and the default passes `rs*_data_i`.
+- `rs1` and `rs2` are resolved via `fwd_rs*_sel_i`. `FWD_MEM` selects `fwd_ex_mem_data_i`, `FWD_WB` selects `fwd_mem_wb_data_i`, and the default `FWD_NONE` passes `rs*_data_i`.
 - `LUI` computes `0 + imm` via the ALU, relying on `rs1` being driven as `x0` in the decode stage.
 - `result_o` is muxed via `ctrl_i.is_auipc` and `ctrl_i.is_jump`. `AUIPC` selects the default branch unit target (`pc + imm`), jumps select `pc + 4`, and all other instructions select the ALU output.
 - Because branch and jump evaluations are combinational, `pc_redirect_o` is qualified by `valid_i` so that invalid instructions (such as pipeline bubbles) cannot trigger false redirects.
